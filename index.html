@@ -264,7 +264,7 @@ input.ctl{padding:3px 8px}
       <li>In der <b>Lernplattform</b> anmelden</li>
       <li>Den <b>Lernkurs</b> betreten (QR-Code oder Link)</li>
       <li>Einen <b>eigenen Kurs</b> anlegen (<span class="hl">Fortbildung + Kürzel</span>)</li>
-      <li><b>ByLKI</b> oder die <b>KI der Plattform</b> testen</li>
+      <li><b>ais.chat</b> öffnen und die Anmeldung testen</li>
       <li><b>Zwei Tabs</b>: Lernkurs und eigener Kurs</li>
     </ol>
     <div>
@@ -666,7 +666,7 @@ aus der Schülerantwort.</pre></div>
     <div class="card"><h3>Immer danach</h3><p><b>Importierbar heißt nicht korrekt.</b></p><ul><li>Fachlich prüfen</li><li>Vorschau jeder Frage</li><li>KI-Freitext: Antwort-Tester</li></ul></div>
   </div>
   <p class="sub">Handbuch, Kapitel 8</p>
-  <div class="notes">Tobi zeigt live in ais.chat (GPT 5.6 luna, für bayerische Lehrkräfte kostenlos, genug Guthaben auch für KI-Freitext). Eigene Erzeugung ist Kür. ByLKI mit Sonnet verbraucht das Guthaben sehr schnell (5 Anfragen: rund 70 % weg). Die KI der Plattform liefert nur Code, keine Datei. Bilder bettet keine dieser KIs verlässlich ein.</div>
+  <div class="notes">Tobi zeigt live in ais.chat (GPT 5.6 luna, für bayerische Lehrkräfte kostenlos, genug Guthaben auch für KI-Freitext). Eigene Erzeugung ist Kür. Modellempfehlung in ais.chat: GPT und Gemini reichen für vieles, Sonnet für komplexere Aufgaben. Mündlich, wenn gefragt: Werkzeuge mit knappem Guthaben sind schnell leer, deshalb nicht empfohlen. Manche Modelle liefern nur Code, keine Datei. Bilder bettet keine KI verlässlich ein.</div>
 </section>
 <section class="slide" data-title="XML: Vorlage und Import" data-hb="xml-vorlage">
   <span class="tag">Modul 3 · Demo</span>
@@ -843,7 +843,7 @@ aus der Schülerantwort.</pre></div>
 </details>
 <details><summary><b>Fragen per KI-Datei importieren</b></summary>
   <ol>
-    <li><a href="#xml-vorlage">Vorlage</a> kopieren, Angaben ersetzen, in ais.chat oder ByLKI senden.</li>
+    <li><a href="#xml-vorlage">Vorlage</a> kopieren, Angaben ersetzen, in einen KI-Chat (zum Beispiel ais.chat) senden.</li>
     <li>Datei laden oder Code als <code>fragen.xml</code> in UTF-8 speichern (<a href="#xml-speichern">Schritt 3</a>).</li>
     <li>Importieren (<a href="#xml-import">Schritt 4</a>), jede Frage in der Vorschau <a href="#xml-pruefen">prüfen</a>.</li>
   </ol>
@@ -1571,7 +1571,7 @@ Beispiellösung:
     <ul>
       <li>Ab etwa fünf Fragen zu einem Thema, oder wenn du eine Fassung B brauchst.</li>
       <li>Nur für <b>Lückentext</b> und <b>Freitext mit KI-Feedback</b>. Bilder kann die KI nicht verlässlich in die Datei einbetten.</li>
-      <li>Mit KI-Werkzeugen, die du ohnehin nutzt: <b>ais.chat</b> (für bayerische Lehrkräfte kostenlos), <b>ByLKI</b> oder die <b>KI der Plattform</b>.</li>
+      <li>Mit einem KI-Chat, zum Beispiel <b>ais.chat</b> (für bayerische Lehrkräfte kostenlos). Für die meisten Fragen reichen die Modelle <b>GPT</b> oder <b>Gemini</b>. Für komplexere Aufgaben ist <b>Sonnet</b> die bessere Wahl.</li>
     </ul>
   </div>
 </section>
@@ -1655,8 +1655,8 @@ Regeln:
   <div class="txt">
     <h3><span class="n">3</span>Datei speichern</h3>
     <ul>
-      <li><b>ais.chat und ByLKI</b> liefern oft eine fertige Datei. Herunterladen genügt.</li>
-      <li><b>KI der Plattform</b> und manche Modelle liefern nur Code. Dann: Code mit dem Kopieren-Knopf der KI kopieren und in einen Texteditor einfügen.
+      <li><b>ais.chat</b> liefert oft eine fertige Datei. Herunterladen genügt.</li>
+      <li>Manche Modelle liefern nur Code. Dann: Code mit dem Kopieren-Knopf der KI kopieren und in einen Texteditor einfügen.
         <ul>
           <li><b>Windows (Editor):</b> Datei → Speichern unter. Dateiname <code>fragen.xml</code>, Dateityp <b>Alle Dateien</b>, Kodierung <b>UTF-8</b>.</li>
           <li><b>Mac (TextEdit):</b> Format → In reinen Text umwandeln. Dann Sichern als <code>fragen.xml</code>, Kodierung <b>UTF-8</b>, die Option „.txt anhängen“ abschalten.</li>
