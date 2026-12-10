@@ -824,6 +824,7 @@ aus der Schülerantwort.</pre></div>
     <li>Die KI wertet nicht aus → <a href="#ki-freischalten">KI freischalten</a></li>
     <li>Der Import schlägt fehl oder die Frage ist doppelt da → <a href="#xml-stolpersteine">Stolpersteine beim Import</a></li>
     <li>Das Bild fehlt oder eine Zone sitzt daneben → <a href="#bild-anpassen">Bildmarkierung anpassen</a></li>
+    <li>Wie bekomme ich den Test in meinen Kurs oder in den Kurs meiner Klasse? → <a href="#uebernehmen">Kapitel 12</a></li>
     <li>Ich finde meine Fragen nicht wieder → <a href="#kategorien">Kategorien und Namensschema</a> und <a href="#wohin-fragen">Fragen entstehen in der Fragensammlung des Kurses</a></li>
   </ul>
 </div>
@@ -1933,7 +1934,7 @@ Beispiellösung:
       <li>Im Kurs <b>Mehr → Kurs-Wiederverwendung → Import</b> wählen (englisch „Course reuse → Import“).</li>
       <li>Den <b>Quellkurs</b> (deinen Fortbildungskurs) auswählen, auf <b>Weiter</b> klicken.</li>
       <li>Auf der Seite „Importeinstellungen“ muss <b>Aktivitäten und Ressourcen einbeziehen</b> angehakt sein. Blöcke und Filter brauchst du nicht. Weiter.</li>
-      <li>Auf der Seite „Schemaeinstellungen“ nur die gewünschten <b>Tests</b> anhaken. Wird die zugehörige <b>Fragensammlung</b> in der Liste angezeigt, hake sie ebenfalls an, damit die Fragen mitkommen.</li>
+      <li>Auf der Seite „Schemaeinstellungen“ nur die gewünschten <b>Tests</b> anhaken. Wird die zugehörige <b>Fragensammlung</b> in der Liste angezeigt, hake sie ebenfalls an. Laut Moodle-Dokumentation kommen die Fragen eines importierten Tests auch ohne sie mit. Prüfe das nachher in der Testvorschau.</li>
       <li>Auf der Bestätigungsseite die Auswahl prüfen, dann <b>Import durchführen</b>. Am Ende auf <b>Weiter</b> klicken.</li>
     </ol>
     <p>Der Test erscheint im Zielkurs in dem Abschnitt, in dem er im Quellkurs stand. Mit <b>Bearbeiten</b> kannst du ihn verschieben. Es werden keine Schülerdaten und keine Versuche übernommen.</p>
@@ -1974,6 +1975,18 @@ Beispiellösung:
       <li>Probelauf in der Schülerrolle (Kapitel 3).</li>
     </ul>
     <p class="sub">Die Bezeichnungen der Menüs können sich je nach Plattformversion leicht unterscheiden.</p>
+  </div>
+</section>
+<section class="step noshot" id="import-teilen">
+  <div class="txt">
+    <h3><span class="n">5</span>Tests und Fragen allen Teilnehmenden anbieten</h3>
+    <p>Teilnehmende sind im Lernkurs nur Lernende. Sie können dort weder <b>Import</b> noch <b>Sichern</b> nutzen und auch nicht auf deine Fragensammlung zugreifen. Biete deshalb <b>Dateien</b> an, die jede:r im eigenen Kurs einliest:</p>
+    <ol>
+      <li><b>Fragen:</b> In deiner Fragensammlung pro Kategorie <b>Fragen → Export → Moodle-XML</b>. Die Datei als Ressource im Lernkurs bereitstellen. Teilnehmende lesen sie mit <b>Fragen → Import</b> in der Fragensammlung ihres Kurses ein (Anhang C). Das ist der robusteste Weg.</li>
+      <li><b>Test:</b> Test sichern (Weg C), die <code>.mbz</code>-Datei bereitstellen. Teilnehmende stellen sie in ihrem Kurs wieder her.</li>
+      <li>Danach im eigenen Kurs den Test mit den importierten Fragen neu zusammenstellen (Kapitel 2) oder den wiederhergestellten Test prüfen.</li>
+    </ol>
+    <p class="sub">Die Moodle-XML-Datei überträgt Fragen, aber keine Testeinstellungen. Die Sicherung überträgt Einstellungen und Fragen, ist aber anfälliger für Fehler zwischen Plattformversionen.</p>
   </div>
 </section>
 
