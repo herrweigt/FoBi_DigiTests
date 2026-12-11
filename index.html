@@ -1595,13 +1595,13 @@ Beispiellösung:
 
 
 <h2 id="xml">8 · XML-Abkürzung</h2>
-<p>Das Formular bleibt der Hauptweg. Wenn du viele <b>Textfragen</b> (Lückentext, Multiple Choice, Freitext mit KI-Feedback) auf einmal brauchst, kann eine KI eine Moodle-XML-Datei erzeugen, die du importierst. Das spart Tipparbeit, ersetzt aber nicht deine Prüfung. Für Bildmarkierungen taugt dieser Weg nicht (Kapitel 6).</p>
+<p>Das Formular bleibt der Hauptweg. Wenn du viele Fragen auf einmal brauchst, kann eine KI eine Moodle-XML-Datei erzeugen, die du importierst: Lückentext, Multiple Choice, Mehrfachauswahl, Wahr/Falsch, Kurzantwort, Numerisch, Zuordnung, Lückentext mit Auswahl, Drag and drop in Text und Freitext mit KI-Feedback. Das spart Tipparbeit, ersetzt aber nicht deine Prüfung. Für Bildmarkierungen und Drag and drop auf Bild liefert die KI nur einen Bauplan, das Bild und die Zonen baust du selbst (Kapitel 6).</p>
 <section class="step noshot" id="xml-wann">
   <div class="txt">
     <h3><span class="n">1</span>Wann sich die Abkürzung lohnt</h3>
     <ul>
       <li>Ab etwa fünf Fragen zu einem Thema, oder wenn du eine Fassung B brauchst.</li>
-      <li>Nur für <b>Lückentext</b> und <b>Freitext mit KI-Feedback</b>. Bilder kann die KI nicht verlässlich in die Datei einbetten.</li>
+      <li>Für alle <b>Textfragetypen</b>. Bilder kann die KI nicht verlässlich in die Datei einbetten, deshalb gibt es für Bildfragen nur einen Bauplan.</li>
       <li>Mit einem KI-Chat, zum Beispiel <b>ais.chat</b> (für bayerische Lehrkräfte kostenlos). Für die meisten Fragen reichen die Modelle <b>GPT</b> oder <b>Gemini</b>. Für komplexere Aufgaben ist <b>Sonnet</b> die bessere Wahl.</li>
     </ul>
   </div>
@@ -1610,9 +1610,13 @@ Beispiellösung:
   <div class="txt">
     <h3><span class="n">2</span>Die Vorlage in die KI kopieren</h3>
     <p>Kopiere die Vorlage, ersetze die Angaben in <code>[eckigen Klammern]</code> und sende sie ab. Kürzere Aufträge liefern bessere Ergebnisse: lieber fünf Fragen als zwanzig.</p>
-    <div class="codewrap"><button class="copy" type="button">Kopieren</button><pre>Du erstellst Fragen für die ByCS-Lernplattform (Moodle). Gib das Ergebnis als herunterladbare Datei fragen.xml aus: Moodle-XML, UTF-8. Kannst du keine Datei erzeugen, gib den vollständigen XML-Code in einem einzigen Codeblock aus, ohne weiteren Text darin.
+    <div class="box"><strong class="t">Optional: Rückfragen statt Ausfüllen</strong><p>Der erste Absatz der Vorlage lässt die KI zuerst nachfragen, was du genau brauchst (Thema, Klasse, Anzahl, Fragetypen, Punkte). Du kannst ihn stehen lassen und die <code>[Klammern]</code> offen lassen, dann bekommst du einen kurzen Dialog. Hast du alle Angaben schon eingetragen, lösche den Absatz.</p></div>
+    <div class="codewrap"><button class="copy" type="button">Kopieren</button><pre>[OPTIONAL: Rückfragen. Diesen Absatz löschen, wenn du die Angaben unten schon selbst ausgefüllt hast.]
+Bevor du Fragen erstellst, klärst du in einem kurzen Dialog, was ich brauche. Stelle höchstens fünf nummerierte Fragen auf einmal und warte auf meine Antworten. Frage nur, was in meiner Nachricht noch fehlt oder wo eine [eckige Klammer] offen geblieben ist. Kläre: (1) Thema und Material (Text, Folien, Stichworte), (2) Fach, Jahrgangsstufe und Zweck (Test, Schulaufgabe, Übung), (3) Anzahl der Fragen und Gesamtpunkte, (4) gewünschte Fragetypen aus dieser Liste: Lückentext (Cloze), Lückentext mit Auswahl, Multiple Choice (eine richtige Antwort), Mehrfachauswahl, Wahr/Falsch, Kurzantwort, Numerisch, Zuordnung, Drag and drop in Text, Freitext mit KI-Feedback, außerdem Bildmarkierung und Drag and drop auf Bild (nur als Bauplan), (5) Anspruch (Anteile der Anforderungsbereiche I bis III) und Besonderheiten (Fassung B, Formeln, Operatoren). Fasse danach meine Vorgaben in höchstens vier Zeilen zusammen und frage: "Soll ich starten?". Erzeuge erst nach meinem Ja die Datei.
 
-Aufgabe: Erstelle aus dem beigefügten Material (oder zum Thema [THEMA]) [ANZAHL] Fragen für [FACH], Jahrgangsstufe [KLASSE], Bayern (LehrplanPLUS), Niveau Gymnasium. Fragetypen: [Lückentext (Cloze), Multiple Choice, Freitext mit KI-Feedback: nur die gewünschten stehen lassen]. Mische unterschiedliche Anspruchsniveaus (Anforderungsbereiche I bis III). Die Fragen ergeben zusammen [GESAMTPUNKTE] Punkte; der Wert defaultgrade jeder Frage entspricht ihren Punkten.
+Du erstellst Fragen für die ByCS-Lernplattform (Moodle). Gib das Ergebnis als herunterladbare Datei fragen.xml aus: Moodle-XML, UTF-8. Kannst du keine Datei erzeugen, gib den vollständigen XML-Code in einem einzigen Codeblock aus, ohne weiteren Text darin. Fragetypen, die nicht in dieser Vorlage beschrieben sind, beschreibe ich in Zusatzbausteinen weiter unten in dieser Nachricht; halte dich dann genau an deren Aufbau.
+
+Aufgabe: Erstelle aus dem beigefügten Material (oder zum Thema [THEMA]) [ANZAHL] Fragen für [FACH], Jahrgangsstufe [KLASSE], Bayern (LehrplanPLUS), Niveau Gymnasium. Fragetypen: [Lückentext (Cloze), Multiple Choice, Freitext mit KI-Feedback, dazu die Typen meiner Zusatzbausteine: nur die gewünschten stehen lassen]. Mische unterschiedliche Anspruchsniveaus (Anforderungsbereiche I bis III). Die Fragen ergeben zusammen [GESAMTPUNKTE] Punkte; der Wert defaultgrade jeder Frage entspricht ihren Punkten.
 
 Regeln für alle Fragen:
 1. Die Datei beginnt mit der Kategorie $module$/top/Fortbildung/[THEMA] (genau so, siehe Beispiel). Die Kategorie steht nur einmal am Anfang, alle Fragen folgen nacheinander im selben quiz-Element.
@@ -1741,6 +1745,175 @@ Beispiellösung:
     &lt;spellcheck&gt;0&lt;/spellcheck&gt;
   &lt;/question&gt;
 &lt;/quiz&gt;</pre></div>
+    <h4>Weitere Fragetypen: Zusatzbausteine</h4>
+    <p>Die Vorlage beschreibt Lückentext, Multiple Choice (eine richtige Antwort) und Freitext mit KI-Feedback. Für weitere Typen kopierst du den passenden <b>Baustein</b> und fügst ihn in derselben Nachricht <b>unter die Vorlage</b> ein. Mehrere Bausteine kannst du kombinieren.</p>
+    <table><thead><tr><th>Fragetyp</th><th>Baustein</th><th>Ergebnis</th></tr></thead><tbody>
+      <tr><td>Wahr/Falsch, Kurzantwort, Numerisch</td><td>Baustein 1</td><td>XML-Datei</td></tr>
+      <tr><td>Mehrfachauswahl (mehrere richtig)</td><td>Baustein 2</td><td>XML-Datei</td></tr>
+      <tr><td>Zuordnung</td><td>Baustein 3</td><td>XML-Datei</td></tr>
+      <tr><td>Lückentext mit Auswahl, Drag and drop in Text</td><td>Baustein 4</td><td>XML-Datei</td></tr>
+      <tr><td>Bildmarkierung, Drag and drop auf Bild</td><td>Baustein 5</td><td>Bauplan als Text, Bild und Zonen baust du selbst (Kapitel 6)</td></tr>
+    </tbody></table>
+    <div class="box warn"><strong class="t">Probe zuerst</strong><p>Lückentext, Multiple Choice und Freitext mit KI-Feedback sind mit der Plattform getestet. Die Bausteine 1 bis 4 folgen dem Moodle-XML-Standard, sind aber noch nicht einzeln getestet. Importiere zuerst <b>eine</b> Frage jedes neuen Typs zur Probe und öffne sie in der Vorschau, bevor du zwanzig auf einmal erzeugen lässt.</p></div>
+    <p><b>Baustein 1: Wahr/Falsch, Kurzantwort, Numerisch</b></p>
+    <div class="codewrap"><button class="copy" type="button">Kopieren</button><pre>ZUSATZBAUSTEIN: Wahr/Falsch, Kurzantwort, Numerisch
+Erstelle zusätzlich die folgenden Fragetypen im selben quiz-Element, mit denselben Regeln wie oben (Titelschema, Operatoren, allgemeines Feedback, Ganzzahlen 1 und 0, Unicode statt Entities).
+
+Wahr/Falsch (type truefalse): eine eindeutig prüfbare Aussage, keine Verneinungen, keine Wörter wie "immer" oder "nie". Genau eine answer mit fraction 100 (true oder false), die andere mit fraction 0. Nur sparsam einsetzen, die Ratewahrscheinlichkeit beträgt 50 Prozent.
+
+Kurzantwort (type shortanswer): nur für eindeutige Fachbegriffe oder Formeln. Jede zulässige Schreibweise ist eine eigene answer mit fraction 100 (zum Beispiel Singular und Plural, mit und ohne Bindestrich). usecase 0 (Groß- und Kleinschreibung egal).
+
+Numerisch (type numerical): Der Fragetext nennt die Einheit, die Antwort enthält nur die Zahl mit Dezimalpunkt (3.5, nicht 3,5). tolerance ist eine absolute Toleranz (zum Beispiel 0.05). unitgradingtype 0, showunits 3.
+
+  &lt;question type="truefalse"&gt;
+    &lt;name&gt;&lt;text&gt;LN [THEMA] A - Frage 4 - [Kurztitel]&lt;/text&gt;&lt;/name&gt;
+    &lt;questiontext format="html"&gt;&lt;text&gt;&lt;![CDATA[&lt;p&gt;Beurteile die Aussage: Ein Katalysator wird bei der Reaktion verbraucht.&lt;/p&gt;]]&gt;&lt;/text&gt;&lt;/questiontext&gt;
+    &lt;generalfeedback format="html"&gt;&lt;text&gt;&lt;![CDATA[&lt;p&gt;Falsch. Erklärung.&lt;/p&gt;]]&gt;&lt;/text&gt;&lt;/generalfeedback&gt;
+    &lt;defaultgrade&gt;1.0000000&lt;/defaultgrade&gt;
+    &lt;penalty&gt;1.0000000&lt;/penalty&gt;
+    &lt;hidden&gt;0&lt;/hidden&gt;
+    &lt;idnumber&gt;&lt;/idnumber&gt;
+    &lt;answer fraction="0" format="moodle_auto_format"&gt;&lt;text&gt;true&lt;/text&gt;&lt;feedback format="html"&gt;&lt;text&gt;&lt;/text&gt;&lt;/feedback&gt;&lt;/answer&gt;
+    &lt;answer fraction="100" format="moodle_auto_format"&gt;&lt;text&gt;false&lt;/text&gt;&lt;feedback format="html"&gt;&lt;text&gt;&lt;/text&gt;&lt;/feedback&gt;&lt;/answer&gt;
+  &lt;/question&gt;
+
+  &lt;question type="shortanswer"&gt;
+    &lt;name&gt;&lt;text&gt;LN [THEMA] A - Frage 5 - [Kurztitel]&lt;/text&gt;&lt;/name&gt;
+    &lt;questiontext format="html"&gt;&lt;text&gt;&lt;![CDATA[&lt;p&gt;Nenne den Fachbegriff für die Mindestenergie, die Teilchen für eine Reaktion brauchen.&lt;/p&gt;]]&gt;&lt;/text&gt;&lt;/questiontext&gt;
+    &lt;generalfeedback format="html"&gt;&lt;text&gt;&lt;![CDATA[&lt;p&gt;Aktivierungsenergie.&lt;/p&gt;]]&gt;&lt;/text&gt;&lt;/generalfeedback&gt;
+    &lt;defaultgrade&gt;1.0000000&lt;/defaultgrade&gt;
+    &lt;penalty&gt;0.3333333&lt;/penalty&gt;
+    &lt;hidden&gt;0&lt;/hidden&gt;
+    &lt;idnumber&gt;&lt;/idnumber&gt;
+    &lt;usecase&gt;0&lt;/usecase&gt;
+    &lt;answer fraction="100" format="moodle_auto_format"&gt;&lt;text&gt;Aktivierungsenergie&lt;/text&gt;&lt;feedback format="html"&gt;&lt;text&gt;&lt;/text&gt;&lt;/feedback&gt;&lt;/answer&gt;
+    &lt;answer fraction="100" format="moodle_auto_format"&gt;&lt;text&gt;Aktivierungsenergien&lt;/text&gt;&lt;feedback format="html"&gt;&lt;text&gt;&lt;/text&gt;&lt;/feedback&gt;&lt;/answer&gt;
+  &lt;/question&gt;
+
+  &lt;question type="numerical"&gt;
+    &lt;name&gt;&lt;text&gt;LN [THEMA] A - Frage 6 - [Kurztitel]&lt;/text&gt;&lt;/name&gt;
+    &lt;questiontext format="html"&gt;&lt;text&gt;&lt;![CDATA[&lt;p&gt;Berechne die Stoffmenge in mol von 11 g Kohlenstoffdioxid (M = 44 g/mol). Gib nur die Zahl an.&lt;/p&gt;]]&gt;&lt;/text&gt;&lt;/questiontext&gt;
+    &lt;generalfeedback format="html"&gt;&lt;text&gt;&lt;![CDATA[&lt;p&gt;n = m / M = 11 g / 44 g/mol = 0,25 mol.&lt;/p&gt;]]&gt;&lt;/text&gt;&lt;/generalfeedback&gt;
+    &lt;defaultgrade&gt;2.0000000&lt;/defaultgrade&gt;
+    &lt;penalty&gt;0.3333333&lt;/penalty&gt;
+    &lt;hidden&gt;0&lt;/hidden&gt;
+    &lt;idnumber&gt;&lt;/idnumber&gt;
+    &lt;unitgradingtype&gt;0&lt;/unitgradingtype&gt;
+    &lt;unitpenalty&gt;0.1000000&lt;/unitpenalty&gt;
+    &lt;showunits&gt;3&lt;/showunits&gt;
+    &lt;unitsleft&gt;0&lt;/unitsleft&gt;
+    &lt;answer fraction="100" format="moodle_auto_format"&gt;&lt;text&gt;0.25&lt;/text&gt;&lt;tolerance&gt;0.005&lt;/tolerance&gt;&lt;feedback format="html"&gt;&lt;text&gt;&lt;/text&gt;&lt;/feedback&gt;&lt;/answer&gt;
+  &lt;/question&gt;</pre></div>
+    <p><b>Baustein 2: Mehrfachauswahl</b></p>
+    <div class="codewrap"><button class="copy" type="button">Kopieren</button><pre>ZUSATZBAUSTEIN: Mehrfachauswahl (mehrere Antworten richtig)
+Erstelle zusätzlich Multiple-Choice-Fragen mit mehreren richtigen Antworten (type multichoice, single 0), mit denselben Regeln wie oben.
+- 5 Antworten, davon 2 oder 3 richtig. Der Fragetext sagt "Wähle alle zutreffenden Aussagen" und nennt nicht die Anzahl der richtigen Antworten.
+- Alle Antworten sind ungefähr gleich lang und im gleichen Stil formuliert. Die falschen sind plausible Distraktoren aus typischen Schülerfehlern.
+- Punkte: Die richtigen Antworten teilen 100 gleichmäßig unter sich auf (bei 2 richtigen je 50, bei 3 richtigen je 33.33333). Jede falsche Antwort bekommt den negativen Wert einer richtigen (-50 oder -33.33333), damit Raten nicht belohnt wird.
+- Prüfe, dass die positiven fraction-Werte zusammen 100 ergeben (bei Dritteln 99.99999).
+
+  &lt;question type="multichoice"&gt;
+    &lt;name&gt;&lt;text&gt;LN [THEMA] A - Frage 7 - [Kurztitel]&lt;/text&gt;&lt;/name&gt;
+    &lt;questiontext format="html"&gt;&lt;text&gt;&lt;![CDATA[&lt;p&gt;Wähle alle zutreffenden Aussagen über Katalysatoren.&lt;/p&gt;]]&gt;&lt;/text&gt;&lt;/questiontext&gt;
+    &lt;generalfeedback format="html"&gt;&lt;text&gt;&lt;![CDATA[&lt;p&gt;Lösung und Erklärung.&lt;/p&gt;]]&gt;&lt;/text&gt;&lt;/generalfeedback&gt;
+    &lt;defaultgrade&gt;2.0000000&lt;/defaultgrade&gt;
+    &lt;penalty&gt;0.3333333&lt;/penalty&gt;
+    &lt;hidden&gt;0&lt;/hidden&gt;
+    &lt;idnumber&gt;&lt;/idnumber&gt;
+    &lt;single&gt;0&lt;/single&gt;
+    &lt;shuffleanswers&gt;1&lt;/shuffleanswers&gt;
+    &lt;answernumbering&gt;abc&lt;/answernumbering&gt;
+    &lt;correctfeedback format="html"&gt;&lt;text&gt;&lt;/text&gt;&lt;/correctfeedback&gt;
+    &lt;partiallycorrectfeedback format="html"&gt;&lt;text&gt;&lt;/text&gt;&lt;/partiallycorrectfeedback&gt;
+    &lt;incorrectfeedback format="html"&gt;&lt;text&gt;&lt;/text&gt;&lt;/incorrectfeedback&gt;
+    &lt;shownumcorrect/&gt;
+    &lt;answer fraction="50" format="html"&gt;&lt;text&gt;&lt;![CDATA[&lt;p&gt;Er senkt die Aktivierungsenergie.&lt;/p&gt;]]&gt;&lt;/text&gt;&lt;feedback format="html"&gt;&lt;text&gt;&lt;/text&gt;&lt;/feedback&gt;&lt;/answer&gt;
+    &lt;answer fraction="50" format="html"&gt;&lt;text&gt;&lt;![CDATA[&lt;p&gt;Er liegt nach der Reaktion unverändert vor.&lt;/p&gt;]]&gt;&lt;/text&gt;&lt;feedback format="html"&gt;&lt;text&gt;&lt;/text&gt;&lt;/feedback&gt;&lt;/answer&gt;
+    &lt;answer fraction="-50" format="html"&gt;&lt;text&gt;&lt;![CDATA[&lt;p&gt;Er erhöht die Ausbeute der Reaktion.&lt;/p&gt;]]&gt;&lt;/text&gt;&lt;feedback format="html"&gt;&lt;text&gt;&lt;/text&gt;&lt;/feedback&gt;&lt;/answer&gt;
+    &lt;answer fraction="-50" format="html"&gt;&lt;text&gt;&lt;![CDATA[&lt;p&gt;Er wird zu den Produkten gezählt.&lt;/p&gt;]]&gt;&lt;/text&gt;&lt;feedback format="html"&gt;&lt;text&gt;&lt;/text&gt;&lt;/feedback&gt;&lt;/answer&gt;
+    &lt;answer fraction="-50" format="html"&gt;&lt;text&gt;&lt;![CDATA[&lt;p&gt;Er verschiebt die Lage des Gleichgewichts.&lt;/p&gt;]]&gt;&lt;/text&gt;&lt;feedback format="html"&gt;&lt;text&gt;&lt;/text&gt;&lt;/feedback&gt;&lt;/answer&gt;
+  &lt;/question&gt;</pre></div>
+    <p><b>Baustein 3: Zuordnung</b></p>
+    <div class="codewrap"><button class="copy" type="button">Kopieren</button><pre>ZUSATZBAUSTEIN: Zuordnung
+Erstelle zusätzlich Zuordnungsfragen (type matching), mit denselben Regeln wie oben.
+- 4 bis 6 Paare. Links stehen Begriffe oder Situationen, rechts die passenden Zuordnungen (Definitionen, Namen, Formeln). Jede Zuordnung kommt nur einmal vor.
+- Die rechten Texte sind ungefähr gleich lang und im gleichen Stil. Der Fragetext nennt die Zuordnungsrichtung ("Ordne jedem Begriff die passende Beschreibung zu").
+- Zusätzliche falsche Antworten (Distraktoren) entstehen als subquestion mit leerem Text und einer answer.
+- Die Punkte verteilt Moodle automatisch auf die Paare, defaultgrade ist die Gesamtpunktzahl.
+
+  &lt;question type="matching"&gt;
+    &lt;name&gt;&lt;text&gt;LN [THEMA] A - Frage 8 - [Kurztitel]&lt;/text&gt;&lt;/name&gt;
+    &lt;questiontext format="html"&gt;&lt;text&gt;&lt;![CDATA[&lt;p&gt;Ordne jedem Begriff die passende Beschreibung zu.&lt;/p&gt;]]&gt;&lt;/text&gt;&lt;/questiontext&gt;
+    &lt;generalfeedback format="html"&gt;&lt;text&gt;&lt;![CDATA[&lt;p&gt;Lösung und Erklärung.&lt;/p&gt;]]&gt;&lt;/text&gt;&lt;/generalfeedback&gt;
+    &lt;defaultgrade&gt;3.0000000&lt;/defaultgrade&gt;
+    &lt;penalty&gt;0.3333333&lt;/penalty&gt;
+    &lt;hidden&gt;0&lt;/hidden&gt;
+    &lt;idnumber&gt;&lt;/idnumber&gt;
+    &lt;shuffleanswers&gt;1&lt;/shuffleanswers&gt;
+    &lt;correctfeedback format="html"&gt;&lt;text&gt;&lt;/text&gt;&lt;/correctfeedback&gt;
+    &lt;partiallycorrectfeedback format="html"&gt;&lt;text&gt;&lt;/text&gt;&lt;/partiallycorrectfeedback&gt;
+    &lt;incorrectfeedback format="html"&gt;&lt;text&gt;&lt;/text&gt;&lt;/incorrectfeedback&gt;
+    &lt;shownumcorrect/&gt;
+    &lt;subquestion format="html"&gt;&lt;text&gt;&lt;![CDATA[&lt;p&gt;Edukt&lt;/p&gt;]]&gt;&lt;/text&gt;&lt;answer&gt;&lt;text&gt;Stoff, der in die Reaktion hineingeht&lt;/text&gt;&lt;/answer&gt;&lt;/subquestion&gt;
+    &lt;subquestion format="html"&gt;&lt;text&gt;&lt;![CDATA[&lt;p&gt;Produkt&lt;/p&gt;]]&gt;&lt;/text&gt;&lt;answer&gt;&lt;text&gt;Stoff, der bei der Reaktion entsteht&lt;/text&gt;&lt;/answer&gt;&lt;/subquestion&gt;
+    &lt;subquestion format="html"&gt;&lt;text&gt;&lt;![CDATA[&lt;p&gt;Katalysator&lt;/p&gt;]]&gt;&lt;/text&gt;&lt;answer&gt;&lt;text&gt;Stoff, der die Reaktion beschleunigt&lt;/text&gt;&lt;/answer&gt;&lt;/subquestion&gt;
+    &lt;subquestion format="html"&gt;&lt;text&gt;&lt;/text&gt;&lt;answer&gt;&lt;text&gt;Stoff, der die Reaktion verhindert&lt;/text&gt;&lt;/answer&gt;&lt;/subquestion&gt;
+  &lt;/question&gt;</pre></div>
+    <p><b>Baustein 4: Lückentext mit Auswahl und Drag and drop in Text</b></p>
+    <div class="codewrap"><button class="copy" type="button">Kopieren</button><pre>ZUSATZBAUSTEIN: Lückentext mit Auswahl und Drag and drop in Text
+Erstelle zusätzlich Lückentexte mit einer gemeinsamen Wortliste, mit denselben Regeln wie oben. Der Unterschied zum Cloze-Typ: Alle Lücken eines Textes greifen auf dieselbe Liste von Antwortoptionen zu.
+- Lückentext mit Auswahl (type gapselect): Im Text stehen die Lücken als [[1]], [[2]], [[3]]. Die Nummer einer Lücke ist die Nummer der richtigen Antwortoption: die erste selectoption ist die richtige Antwort für [[1]], die zweite für [[2]] und so weiter. Danach folgen 1 bis 2 falsche Optionen ohne Lücke. Alle Optionen haben dieselbe group 1.
+- Drag and drop in Text (type ddwtos): gleicher Aufbau mit dragbox statt selectoption, die Nummer der dragbox ist die richtige Antwort für die Lücke mit derselben Nummer. Optionen derselben Gruppe sind austauschbar.
+- 3 bis 5 Lücken, 1 bis 2 Distraktoren. Die Optionen sind ungefähr gleich lang. Zwischen den Lücken steht genug Text, damit die Lösung nicht erraten werden kann.
+- Der Text nennt den Sachzusammenhang und hat mindestens 30 Wörter.
+
+  &lt;question type="gapselect"&gt;
+    &lt;name&gt;&lt;text&gt;LN [THEMA] A - Frage 9 - [Kurztitel]&lt;/text&gt;&lt;/name&gt;
+    &lt;questiontext format="html"&gt;&lt;text&gt;&lt;![CDATA[&lt;p&gt;Ein Katalysator senkt die [[1]] und liegt nach der Reaktion [[2]] vor.&lt;/p&gt;]]&gt;&lt;/text&gt;&lt;/questiontext&gt;
+    &lt;generalfeedback format="html"&gt;&lt;text&gt;&lt;![CDATA[&lt;p&gt;Lösung und Erklärung.&lt;/p&gt;]]&gt;&lt;/text&gt;&lt;/generalfeedback&gt;
+    &lt;defaultgrade&gt;2.0000000&lt;/defaultgrade&gt;
+    &lt;penalty&gt;0.3333333&lt;/penalty&gt;
+    &lt;hidden&gt;0&lt;/hidden&gt;
+    &lt;idnumber&gt;&lt;/idnumber&gt;
+    &lt;shuffleanswers&gt;1&lt;/shuffleanswers&gt;
+    &lt;correctfeedback format="html"&gt;&lt;text&gt;&lt;/text&gt;&lt;/correctfeedback&gt;
+    &lt;partiallycorrectfeedback format="html"&gt;&lt;text&gt;&lt;/text&gt;&lt;/partiallycorrectfeedback&gt;
+    &lt;incorrectfeedback format="html"&gt;&lt;text&gt;&lt;/text&gt;&lt;/incorrectfeedback&gt;
+    &lt;shownumcorrect/&gt;
+    &lt;selectoption&gt;&lt;text&gt;Aktivierungsenergie&lt;/text&gt;&lt;group&gt;1&lt;/group&gt;&lt;/selectoption&gt;
+    &lt;selectoption&gt;&lt;text&gt;unverändert&lt;/text&gt;&lt;group&gt;1&lt;/group&gt;&lt;/selectoption&gt;
+    &lt;selectoption&gt;&lt;text&gt;Reaktionsenergie&lt;/text&gt;&lt;group&gt;1&lt;/group&gt;&lt;/selectoption&gt;
+    &lt;selectoption&gt;&lt;text&gt;verbraucht&lt;/text&gt;&lt;group&gt;1&lt;/group&gt;&lt;/selectoption&gt;
+  &lt;/question&gt;
+
+  &lt;question type="ddwtos"&gt;
+    &lt;name&gt;&lt;text&gt;LN [THEMA] A - Frage 10 - [Kurztitel]&lt;/text&gt;&lt;/name&gt;
+    &lt;questiontext format="html"&gt;&lt;text&gt;&lt;![CDATA[&lt;p&gt;Ein Katalysator senkt die [[1]] und liegt nach der Reaktion [[2]] vor.&lt;/p&gt;]]&gt;&lt;/text&gt;&lt;/questiontext&gt;
+    &lt;generalfeedback format="html"&gt;&lt;text&gt;&lt;![CDATA[&lt;p&gt;Lösung und Erklärung.&lt;/p&gt;]]&gt;&lt;/text&gt;&lt;/generalfeedback&gt;
+    &lt;defaultgrade&gt;2.0000000&lt;/defaultgrade&gt;
+    &lt;penalty&gt;0.3333333&lt;/penalty&gt;
+    &lt;hidden&gt;0&lt;/hidden&gt;
+    &lt;idnumber&gt;&lt;/idnumber&gt;
+    &lt;shuffleanswers&gt;1&lt;/shuffleanswers&gt;
+    &lt;correctfeedback format="html"&gt;&lt;text&gt;&lt;/text&gt;&lt;/correctfeedback&gt;
+    &lt;partiallycorrectfeedback format="html"&gt;&lt;text&gt;&lt;/text&gt;&lt;/partiallycorrectfeedback&gt;
+    &lt;incorrectfeedback format="html"&gt;&lt;text&gt;&lt;/text&gt;&lt;/incorrectfeedback&gt;
+    &lt;shownumcorrect/&gt;
+    &lt;dragbox&gt;&lt;text&gt;Aktivierungsenergie&lt;/text&gt;&lt;group&gt;1&lt;/group&gt;&lt;/dragbox&gt;
+    &lt;dragbox&gt;&lt;text&gt;unverändert&lt;/text&gt;&lt;group&gt;1&lt;/group&gt;&lt;/dragbox&gt;
+    &lt;dragbox&gt;&lt;text&gt;Reaktionsenergie&lt;/text&gt;&lt;group&gt;1&lt;/group&gt;&lt;/dragbox&gt;
+    &lt;dragbox&gt;&lt;text&gt;verbraucht&lt;/text&gt;&lt;group&gt;1&lt;/group&gt;&lt;/dragbox&gt;
+  &lt;/question&gt;</pre></div>
+    <p><b>Baustein 5: Bildmarkierung und Drag and drop auf Bild (Bauplan)</b></p>
+    <div class="codewrap"><button class="copy" type="button">Kopieren</button><pre>ZUSATZBAUSTEIN: Bildmarkierung und Drag and drop auf Bild (nur Bauplan, keine XML-Datei)
+Für diese Fragetypen erzeugst du KEINE XML-Datei und kein Bild. Ein Bild lässt sich nicht zuverlässig in die Datei einbetten, ich baue die Frage selbst im Moodle-Formular mit meinem Bild. Liefere stattdessen für jede Frage einen Bauplan als Text:
+1. Fragetitel nach dem Schema oben und Fragetyp: "Drag&amp;drop-Markierungen" (Beschriftungen auf Zonen ziehen, Zonen dürfen Rechteck, Kreis oder Vieleck sein) oder "Drag&amp;drop auf ein Bild" (Texte oder Bilder an feste Positionen ziehen).
+2. Fragetext (mit Operator, mindestens 30 Wörter) und allgemeines Feedback mit der Lösung.
+3. Bildbeschreibung: Was muss das Bild zeigen? Welche Teile müssen erkennbar sein? Beschriftungen gehören nicht ins Bild. Breite etwa 600 bis 900 Pixel, hoher Kontrast, keine Schrift im Bild.
+4. Tabelle mit den Spalten: Nr., Beschriftung (kurz, ungefähr gleich lang), Zielort im Bild in Worten (zum Beispiel "linker Pfeil im oberen Drittel"), Zonenform, Punkte.
+5. Ein bis zwei Distraktoren: Beschriftungen ohne Zone.
+6. Hinweis, was ich im Probelauf prüfen soll (Zonen überlappen nicht, jede Zone gehört zu genau einer Beschriftung).
+Am Ende der Antwort fasst du in einer Zeile zusammen, welche Fragen als Datei (XML) und welche als Bauplan geliefert wurden.</pre></div>
   </div>
 </section>
 <section class="step noshot" id="xml-speichern">
