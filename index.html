@@ -1393,7 +1393,7 @@ Die Steigung ist {1:NUMERICAL:=2.5:0.1}.</pre></div>
       <li>Im Bereich <b>Markierungen</b> die Beschriftungen eintragen, im Bereich <b>Dropzonen</b> die Zonen setzen.</li>
       <li>Probelauf wie in Schritt 4.</li>
     </ol>
-    <div class="box"><strong class="t">Mit KI</strong><p>Eine KI kann dir ein Diagramm als SVG-Code zeichnen und Koordinaten vorschlagen. Das Bild lässt sich von den KI-Werkzeugen der Plattform aber <b>nicht</b> verlässlich in die XML-Datei einbetten. Rechne also immer mit dem Hochladen im Formular und prüfe jede Zone im Probelauf.</p></div>
+    <div class="box"><strong class="t">Mit KI</strong><p>Eine KI kann dir ein Diagramm als SVG-Code zeichnen und die Zonen gleich mitliefern. Dafür gibt es in Kapitel 8 die <a href="#xml-bildvorlage">Vorlage B</a> und ein Hilfsprogramm, das die Bilder in die XML-Datei einbettet. Alternativ lädst du das Bild im Formular hoch. Prüfe in jedem Fall jede Zone im Probelauf.</p></div>
   </div>
 </section>
 <section class="step noshot" id="bild-export">
@@ -1595,13 +1595,13 @@ Beispiellösung:
 
 
 <h2 id="xml">8 · XML-Abkürzung</h2>
-<p>Das Formular bleibt der Hauptweg. Wenn du viele Fragen auf einmal brauchst, kann eine KI eine Moodle-XML-Datei erzeugen, die du importierst: Lückentext, Multiple Choice, Mehrfachauswahl, Wahr/Falsch, Kurzantwort, Numerisch, Zuordnung, Lückentext mit Auswahl, Drag and drop in Text und Freitext mit KI-Feedback. Das spart Tipparbeit, ersetzt aber nicht deine Prüfung. Für Bildmarkierungen und Drag and drop auf Bild liefert die KI nur einen Bauplan, das Bild und die Zonen baust du selbst (Kapitel 6).</p>
+<p>Das Formular bleibt der Hauptweg. Wenn du viele Fragen auf einmal brauchst, kann eine KI eine Moodle-XML-Datei erzeugen, die du importierst: Lückentext, Multiple Choice, Mehrfachauswahl, Wahr/Falsch, Kurzantwort, Numerisch, Zuordnung, Lückentext mit Auswahl, Drag and drop in Text und Freitext mit KI-Feedback. Das spart Tipparbeit, ersetzt aber nicht deine Prüfung. Für Bildmarkierungen und Drag and drop auf Bild gibt es zwei Wege: einen Bauplan für dein eigenes Bild (Kapitel 6) oder die Vorlage B, bei der die KI die Abbildung als SVG selbst zeichnet.</p>
 <section class="step noshot" id="xml-wann">
   <div class="txt">
     <h3><span class="n">1</span>Wann sich die Abkürzung lohnt</h3>
     <ul>
       <li>Ab etwa fünf Fragen zu einem Thema, oder wenn du eine Fassung B brauchst.</li>
-      <li>Für alle <b>Textfragetypen</b>. Bilder kann die KI nicht verlässlich in die Datei einbetten, deshalb gibt es für Bildfragen nur einen Bauplan.</li>
+      <li>Für alle <b>Textfragetypen</b>. Bilder kann die KI nicht selbst in die Datei einbetten. Deshalb zeichnet sie in Vorlage B SVG-Bilder, die du mit einem Hilfsprogramm einsetzt.</li>
       <li>Mit einem KI-Chat, zum Beispiel <b>ais.chat</b> (für bayerische Lehrkräfte kostenlos). Für die meisten Fragen reichen die Modelle <b>GPT</b> oder <b>Gemini</b>. Für komplexere Aufgaben ist <b>Sonnet</b> die bessere Wahl.</li>
     </ul>
   </div>
@@ -1752,7 +1752,8 @@ Beispiellösung:
       <tr><td>Mehrfachauswahl (mehrere richtig)</td><td>Baustein 2</td><td>XML-Datei</td></tr>
       <tr><td>Zuordnung</td><td>Baustein 3</td><td>XML-Datei</td></tr>
       <tr><td>Lückentext mit Auswahl, Drag and drop in Text</td><td>Baustein 4</td><td>XML-Datei</td></tr>
-      <tr><td>Bildmarkierung, Drag and drop auf Bild</td><td>Baustein 5</td><td>Bauplan als Text, Bild und Zonen baust du selbst (Kapitel 6)</td></tr>
+      <tr><td>Bildmarkierung, Drag and drop auf Bild mit <b>deinem eigenen</b> Bild</td><td>Baustein 5</td><td>Bauplan als Text, Bild und Zonen baust du selbst (Kapitel 6)</td></tr>
+      <tr><td>Bildmarkierung, Drag and drop auf Bild mit <b>von der KI gezeichnetem</b> Bild</td><td><a href="#xml-bildvorlage">Vorlage B</a></td><td>XML mit SVG-Bildern, Bilder einbetten mit dem Hilfsprogramm</td></tr>
     </tbody></table>
     <div class="box warn"><strong class="t">Probe zuerst</strong><p>Lückentext, Multiple Choice und Freitext mit KI-Feedback sind mit der Plattform getestet. Die Bausteine 1 bis 4 folgen dem Moodle-XML-Standard, sind aber noch nicht einzeln getestet. Importiere zuerst <b>eine</b> Frage jedes neuen Typs zur Probe und öffne sie in der Vorschau, bevor du zwanzig auf einmal erzeugen lässt.</p></div>
     <p><b>Baustein 1: Wahr/Falsch, Kurzantwort, Numerisch</b></p>
@@ -1914,6 +1915,98 @@ Für diese Fragetypen erzeugst du KEINE XML-Datei und kein Bild. Ein Bild lässt
 5. Ein bis zwei Distraktoren: Beschriftungen ohne Zone.
 6. Hinweis, was ich im Probelauf prüfen soll (Zonen überlappen nicht, jede Zone gehört zu genau einer Beschriftung).
 Am Ende der Antwort fasst du in einer Zeile zusammen, welche Fragen als Datei (XML) und welche als Bauplan geliefert wurden.</pre></div>
+    <h4 id="xml-bildvorlage">Vorlage B: Fragen mit selbst erzeugten Abbildungen</h4>
+    <p>Diese Vorlage ersetzt die Vorlage oben (nicht zusätzlich einfügen). Die KI zeichnet Diagramme, Schemata oder Querschnitte als <b>SVG</b>, kennt dadurch alle Positionen und setzt die <b>Zonen</b> für Bildmarkierung (Beschriftungen auf Zonen ziehen) oder Drag and drop auf Bild gleich mit. Die Abbildungen bleiben einfach, aber für viele Fachbilder reicht das: Energiediagramme, Aufbau eines Versuchs, Kreisläufe, Querschnitte, Koordinatensysteme.</p>
+    <ul>
+      <li><b>Kann die KI Code ausführen</b> (zum Beispiel Claude mit Codewerkzeug), liefert sie fertige Datei samt eingebetteter PNG-Bilder.</li>
+      <li><b>Kann sie es nicht</b> (die meisten Chats): Sie liefert pro Bild einen SVG-Codeblock und die XML mit dem Wort <code>PLATZHALTER</code> an der Stelle des Bildes. Mit dem <a href="bild-einbetten.html" target="_blank" rel="noopener">Hilfsprogramm zum Einbetten ↗</a> setzt du die Bilder in die Datei ein. Das Programm zeigt dir vorher jedes Bild mit den eingezeichneten Zonen, du prüfst also gleich, ob alles sitzt.</li>
+    </ul>
+    <div class="box warn"><strong class="t">Immer prüfen</strong><p>Die KI zeichnet fachlich nicht immer korrekt, und gezeichnete Schemata sind kein Ersatz für ein gutes Foto oder eine Abbildung aus dem Schulbuch. Prüfe jede Abbildung inhaltlich und jede Zone im Probelauf. Der Aufbau für Bildmarkierung stammt aus der Beispieldatei der Fortbildung. Der Typ Drag and drop auf Bild ist noch nicht einzeln getestet, importiere zuerst eine Frage zur Probe.</p></div>
+    <div class="codewrap"><button class="copy" type="button">Kopieren</button><pre>[OPTIONAL: Rückfragen. Diesen Absatz löschen, wenn du die Angaben unten schon selbst ausgefüllt hast.]
+Bevor du etwas erstellst, klärst du in einem kurzen Dialog, was ich brauche. Stelle höchstens fünf nummerierte Fragen auf einmal und warte auf meine Antworten. Frage nur, was in meiner Nachricht noch fehlt oder wo eine [eckige Klammer] offen geblieben ist. Kläre: (1) Thema und Material, (2) Fach, Jahrgangsstufe, Zweck, (3) Anzahl der Abbildungen und Fragen sowie Gesamtpunkte, (4) welche Abbildung ich mir vorstelle (Diagramm, Schema, Querschnitt, Aufbau, Kreislauf, Tabelle), (5) Fragetyp: Bildmarkierung (Beschriftungen auf Zonen ziehen) oder Drag and drop auf Bild (Texte an feste Positionen ziehen). Fasse meine Vorgaben danach in höchstens vier Zeilen zusammen und frage: "Soll ich starten?". Beginne erst nach meinem Ja.
+
+Du erstellst Fragen mit selbst gezeichneten Abbildungen für die ByCS-Lernplattform (Moodle). Ergebnis: eine Moodle-XML-Datei fragen.xml (UTF-8) und die Abbildungen als SVG.
+
+Aufgabe: Erstelle zum Thema [THEMA] [ANZAHL] Abbildungen für [FACH], Jahrgangsstufe [KLASSE], Bayern (LehrplanPLUS), Niveau Gymnasium. Zu jeder Abbildung gehört eine Frage vom Typ [Bildmarkierung (ddmarker) / Drag and drop auf Bild (ddimageortext)]. Die Fragen ergeben zusammen [GESAMTPUNKTE] Punkte; der Wert defaultgrade jeder Frage entspricht ihren Punkten (ein Punkt je richtiger Zuordnung).
+
+Regeln für die Fragen:
+1. Die Datei beginnt mit der Kategorie $module$/top/Fortbildung/[THEMA]. Die Kategorie steht nur einmal am Anfang.
+2. Fragetitel: LN [THEMA] A - Frage [Nr] - [Kurztitel]
+3. Fachlich korrekt, eindeutig prüfbar, altersgerecht. Der Fragetext beginnt mit einem Operator (beschrifte, ordne zu, kennzeichne), nennt den Sachzusammenhang und hat mindestens 30 Wörter.
+4. Jede Frage hat ein allgemeines Feedback mit Lösung und kurzer Erklärung sowie Rückmeldungen für richtig, teilweise richtig und falsch.
+5. Die Beschriftungen sind kurz (höchstens 4 Wörter) und ungefähr gleich lang. Füge 1 bis 2 falsche Beschriftungen (Distraktoren) hinzu, die zur Abbildung passen könnten, aber keine Zone haben.
+
+Regeln für die Abbildungen (SVG):
+- Grundgerüst: &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500"&gt;. Die Bildgröße ist 800 mal 500 Pixel, höchstens 800 mal 600. Erste Zeichenanweisung: ein weißes Rechteck über die ganze Fläche.
+- Nur einfache Formen: Linien, Pfeile, Rechtecke, Kreise, Pfade, Polygone. Keine Filter, keine Verläufe, keine eingebetteten Bilder, keine externen Schriften. Schrift sans-serif.
+- Linienstärke mindestens 2, dunkle Linien auf weißem Grund, wenige Farben mit starkem Kontrast. Alles muss auch in Graustufen lesbar sein.
+- Die gesuchten Beschriftungen stehen NICHT im Bild. Im Bild stehen höchstens ein Titel, Achsenbeschriftungen und Einheiten, soweit sie keine Lösung verraten.
+- Alle Ziele (die Stellen, die benannt werden sollen) sind eindeutig, liegen deutlich getrennt und haben Platz für eine Beschriftung (mindestens 40 mal 30 Pixel freie Fläche).
+- Die Abbildung ist fachlich richtig und vereinfacht in den Proportionen. Prüfe Pfeilrichtungen, Reihenfolgen und Energieniveaus.
+
+Zonen: Du hast die Abbildung selbst gezeichnet und kennst alle Positionen. Alle Koordinaten sind Pixel, gemessen von der linken oberen Ecke des Bildes.
+- Bildmarkierung (type ddmarker): je Beschriftung eine drop-Zone. rectangle: coords "x,y;breite,höhe" mit x,y als linker oberer Ecke. circle: coords "x,y;radius" mit x,y als Mittelpunkt. Zonen sind mindestens 30 mal 30 Pixel groß, liegen mittig über dem Ziel, überlappen nicht und liegen vollständig im Bild.
+- Drag and drop auf Bild (type ddimageortext): je Beschriftung eine drop-Position mit xleft und ytop. Das ist die linke obere Ecke der abgelegten Beschriftung. Schätze die Beschriftungsbreite mit 9 Pixeln je Zeichen plus 16 Pixel, die Höhe mit 30 Pixeln, und setze xleft und ytop so, dass die Beschriftung mittig auf dem Ziel liegt.
+- Prüfe vor der Ausgabe: Jede Zone liegt im Bild, keine überlappt, jede Zone trifft das richtige Ziel.
+
+Ausgabe:
+(A) Wenn du Code ausführen kannst: Zeichne das SVG, wandle es mit Python (zum Beispiel cairosvg oder rsvg-convert) in ein PNG der Größe width mal height um, kodiere es mit base64 und setze es als Inhalt des file-Elements in die XML ein (file name="bild1.png" encoding="base64"). Lies die fertige XML mit Python ein, um sie auf Wohlgeformtheit zu prüfen. Gib fragen.xml und die PNG-Dateien zum Download aus.
+(B) Wenn du keinen Code ausführen kannst: Gib jede Abbildung als eigenen Codeblock mit dem SVG aus, davor die Zeile "Bild 1", "Bild 2" usw. in der Reihenfolge der Fragen. Gib die XML in einem einzigen Codeblock aus. In jeder Bildfrage steht als Inhalt des file-Elements genau das Wort PLATZHALTER (zum Beispiel file name="bild1.png" encoding="base64" mit dem Inhalt PLATZHALTER). Ich bette die Bilder danach mit einem Hilfsprogramm ein.
+
+Technik (sonst bricht der Import ab):
+- Einstellungen als Ganzzahlen, Sonderzeichen direkt als Unicode, das Zeichen &amp; allein als &amp;amp;. Texte in CDATA, genau die Felder des Beispiels.
+- Bei mehreren Bildfragen hat jede Frage ihr eigenes file-Element mit eigenem Dateinamen (bild1.png, bild2.png).
+
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;quiz&gt;
+  &lt;question type="category"&gt;
+    &lt;category&gt;&lt;text&gt;$module$/top/Fortbildung/[THEMA]&lt;/text&gt;&lt;/category&gt;
+    &lt;info format="moodle_auto_format"&gt;&lt;text&gt;&lt;/text&gt;&lt;/info&gt;
+    &lt;idnumber&gt;&lt;/idnumber&gt;
+  &lt;/question&gt;
+
+  &lt;question type="ddmarker"&gt;
+    &lt;name&gt;&lt;text&gt;LN [THEMA] A - Frage 1 - [Kurztitel]&lt;/text&gt;&lt;/name&gt;
+    &lt;questiontext format="html"&gt;&lt;text&gt;&lt;![CDATA[&lt;p&gt;&lt;strong&gt;Beschrifte das Energiediagramm.&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;Ordne die Begriffe den passenden Stellen zu.&lt;/p&gt;]]&gt;&lt;/text&gt;&lt;/questiontext&gt;
+    &lt;generalfeedback format="html"&gt;&lt;text&gt;&lt;![CDATA[&lt;p&gt;Lösung und Erklärung.&lt;/p&gt;]]&gt;&lt;/text&gt;&lt;/generalfeedback&gt;
+    &lt;defaultgrade&gt;3.0000000&lt;/defaultgrade&gt;
+    &lt;penalty&gt;0.3333333&lt;/penalty&gt;
+    &lt;hidden&gt;0&lt;/hidden&gt;
+    &lt;idnumber&gt;&lt;/idnumber&gt;
+    &lt;correctfeedback format="html"&gt;&lt;text&gt;&lt;![CDATA[&lt;p&gt;Richtig: Alle Begriffe sind korrekt zugeordnet.&lt;/p&gt;]]&gt;&lt;/text&gt;&lt;/correctfeedback&gt;
+    &lt;partiallycorrectfeedback format="html"&gt;&lt;text&gt;&lt;![CDATA[&lt;p&gt;Teilweise richtig: Prüfe die übrigen Zuordnungen.&lt;/p&gt;]]&gt;&lt;/text&gt;&lt;/partiallycorrectfeedback&gt;
+    &lt;incorrectfeedback format="html"&gt;&lt;text&gt;&lt;![CDATA[&lt;p&gt;Noch nicht richtig: Vergleiche mit der Abbildung.&lt;/p&gt;]]&gt;&lt;/text&gt;&lt;/incorrectfeedback&gt;
+    &lt;shownumcorrect/&gt;
+    &lt;file name="bild1.png" encoding="base64"&gt;PLATZHALTER&lt;/file&gt;
+    &lt;drag&gt;&lt;no&gt;1&lt;/no&gt;&lt;text&gt;Edukte&lt;/text&gt;&lt;noofdrags&gt;1&lt;/noofdrags&gt;&lt;/drag&gt;
+    &lt;drag&gt;&lt;no&gt;2&lt;/no&gt;&lt;text&gt;Produkte&lt;/text&gt;&lt;noofdrags&gt;1&lt;/noofdrags&gt;&lt;/drag&gt;
+    &lt;drag&gt;&lt;no&gt;3&lt;/no&gt;&lt;text&gt;Aktivierungsenergie&lt;/text&gt;&lt;noofdrags&gt;1&lt;/noofdrags&gt;&lt;/drag&gt;
+    &lt;drag&gt;&lt;no&gt;4&lt;/no&gt;&lt;text&gt;Zwischenprodukt&lt;/text&gt;&lt;noofdrags&gt;1&lt;/noofdrags&gt;&lt;/drag&gt;
+    &lt;drop&gt;&lt;no&gt;1&lt;/no&gt;&lt;shape&gt;rectangle&lt;/shape&gt;&lt;coords&gt;110,237;126,40&lt;/coords&gt;&lt;choice&gt;1&lt;/choice&gt;&lt;/drop&gt;
+    &lt;drop&gt;&lt;no&gt;2&lt;/no&gt;&lt;shape&gt;rectangle&lt;/shape&gt;&lt;coords&gt;617,349;133,40&lt;/coords&gt;&lt;choice&gt;2&lt;/choice&gt;&lt;/drop&gt;
+    &lt;drop&gt;&lt;no&gt;3&lt;/no&gt;&lt;shape&gt;rectangle&lt;/shape&gt;&lt;coords&gt;392,102;40,133&lt;/coords&gt;&lt;choice&gt;3&lt;/choice&gt;&lt;/drop&gt;
+  &lt;/question&gt;
+
+  &lt;question type="ddimageortext"&gt;
+    &lt;name&gt;&lt;text&gt;LN [THEMA] A - Frage 2 - [Kurztitel]&lt;/text&gt;&lt;/name&gt;
+    &lt;questiontext format="html"&gt;&lt;text&gt;&lt;![CDATA[&lt;p&gt;Ordne die Begriffe den passenden Stellen im Schema zu.&lt;/p&gt;]]&gt;&lt;/text&gt;&lt;/questiontext&gt;
+    &lt;generalfeedback format="html"&gt;&lt;text&gt;&lt;![CDATA[&lt;p&gt;Lösung und Erklärung.&lt;/p&gt;]]&gt;&lt;/text&gt;&lt;/generalfeedback&gt;
+    &lt;defaultgrade&gt;3.0000000&lt;/defaultgrade&gt;
+    &lt;penalty&gt;0.3333333&lt;/penalty&gt;
+    &lt;hidden&gt;0&lt;/hidden&gt;
+    &lt;idnumber&gt;&lt;/idnumber&gt;
+    &lt;correctfeedback format="html"&gt;&lt;text&gt;&lt;![CDATA[&lt;p&gt;Richtig.&lt;/p&gt;]]&gt;&lt;/text&gt;&lt;/correctfeedback&gt;
+    &lt;partiallycorrectfeedback format="html"&gt;&lt;text&gt;&lt;![CDATA[&lt;p&gt;Teilweise richtig.&lt;/p&gt;]]&gt;&lt;/text&gt;&lt;/partiallycorrectfeedback&gt;
+    &lt;incorrectfeedback format="html"&gt;&lt;text&gt;&lt;![CDATA[&lt;p&gt;Noch nicht richtig.&lt;/p&gt;]]&gt;&lt;/text&gt;&lt;/incorrectfeedback&gt;
+    &lt;shownumcorrect/&gt;
+    &lt;file name="bild2.png" encoding="base64"&gt;PLATZHALTER&lt;/file&gt;
+    &lt;drag&gt;&lt;no&gt;1&lt;/no&gt;&lt;text&gt;Zellkern&lt;/text&gt;&lt;draggroup&gt;1&lt;/draggroup&gt;&lt;/drag&gt;
+    &lt;drag&gt;&lt;no&gt;2&lt;/no&gt;&lt;text&gt;Mitochondrium&lt;/text&gt;&lt;draggroup&gt;1&lt;/draggroup&gt;&lt;/drag&gt;
+    &lt;drag&gt;&lt;no&gt;3&lt;/no&gt;&lt;text&gt;Ribosom&lt;/text&gt;&lt;draggroup&gt;1&lt;/draggroup&gt;&lt;/drag&gt;
+    &lt;drop&gt;&lt;text&gt;&lt;/text&gt;&lt;no&gt;1&lt;/no&gt;&lt;choice&gt;1&lt;/choice&gt;&lt;xleft&gt;120&lt;/xleft&gt;&lt;ytop&gt;200&lt;/ytop&gt;&lt;/drop&gt;
+    &lt;drop&gt;&lt;text&gt;&lt;/text&gt;&lt;no&gt;2&lt;/no&gt;&lt;choice&gt;2&lt;/choice&gt;&lt;xleft&gt;420&lt;/xleft&gt;&lt;ytop&gt;310&lt;/ytop&gt;&lt;/drop&gt;
+  &lt;/question&gt;
+&lt;/quiz&gt;</pre></div>
   </div>
 </section>
 <section class="step noshot" id="xml-speichern">

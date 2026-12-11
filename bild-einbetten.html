@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilder in Moodle-XML einbetten</title>
+<style>
+  :root { --g:#1f6b50; --o:#d63f00; --line:#cfd8d3; }
+  * { box-sizing:border-box; }
+  body { font:16px/1.5 system-ui,Segoe UI,Arial,sans-serif; margin:0; color:#1d2a25; background:#f6f7f5; }
+  main { max-width:980px; margin:0 auto; padding:24px 18px 60px; }
+  h1 { font-size:1.5rem; margin:0 0 4px; color:var(--g); }
+  .lead { color:#4a5a53; margin:0 0 18px; }
+  .box { background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px 16px; margin:0 0 16px; }
+  .box h2 { font-size:1.05rem; margin:0 0 6px; }
+  ol { margin:6px 0 0 1.2em; padding:0; }
+  textarea { width:100%; min-height:150px; font:13px/1.4 ui-monospace,Menlo,Consolas,monospace; border:1px solid var(--line); border-radius:6px; padding:8px; resize:vertical; }
+  button { font:inherit; border:0; border-radius:6px; padding:8px 14px; background:var(--g); color:#fff; cursor:pointer; }
+  button.sec { background:#fff; color:var(--g); border:1px solid var(--g); }
+  button.big { background:var(--o); padding:11px 18px; font-weight:600; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; align-items:center; }
+  .msg { margin-top:10px; padding:10px 12px; border-radius:6px; }
+  .ok { background:#e6f3ec; border:1px solid #9cc9b0; }
+  .err { background:#fdeaea; border:1px solid #e3a3a3; }
+  .prev { display:grid; grid-template-columns:repeat(auto-fill,minmax(420px,1fr)); gap:14px; margin-top:12px; }
+  .prev figure { margin:0; background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px; }
+  .prev canvas { width:100%; height:auto; display:block; border:1px solid #e3e8e5; }
+  figcaption { font-size:.9rem; color:#4a5a53; margin-top:4px; }
+  .svgbox { margin-bottom:10px; }
+  .svgbox label { font-weight:600; display:block; margin-bottom:3px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Bilder in Moodle-XML einbetten</h1>
+  <p class="lead">Die KI liefert Bilder als SVG-Code und die Fragen als XML mit einem Platzhalter. Dieses Hilfsprogramm macht daraus PNG-Bilder und setzt sie in die XML-Datei ein. Alles passiert in deinem Browser, nichts wird hochgeladen.</p>
+
+  <div class="box">
+    <h2>So geht es</h2>
+    <ol>
+      <li>Die <b>XML</b> der KI in das obere Feld einfügen. Sie enthält je Frage ein Element <code>&lt;file name="bild1.png" encoding="base64"&gt;PLATZHALTER&lt;/file&gt;</code>.</li>
+      <li>Den <b>SVG-Code</b> jedes Bildes in ein eigenes Feld einfügen, in derselben Reihenfolge wie die Fragen (Bild 1 für die erste Bildfrage, und so weiter).</li>
+      <li><b>Einbetten und prüfen</b> klicken. Die Vorschau zeigt jedes Bild mit den Zonen aus der XML. Liegen die Zonen an den richtigen Stellen, <b>fragen.xml herunterladen</b> und in Moodle importieren.</li>
+    </ol>
+  </div>
+
+  <div class="box">
+    <h2>1 · XML der KI</h2>
+    <textarea id="xml" placeholder="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt; ..."></textarea>
+  </div>
+
+  <div class="box">
+    <h2>2 · SVG-Bilder</h2>
+    <div id="svgs"></div>
+    <div class="row"><button class="sec" id="add">+ weiteres Bild</button></div>
+  </div>
+
+  <div class="row">
+    <button class="big" id="go">Einbetten und prüfen</button>
+    <button id="dl" disabled>fragen.xml herunterladen</button>
+  </div>
+  <div id="msg"></div>
+  <div class="prev" id="prev"></div>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+let result = null;
+
+function addBox() {
+  const n = $('#svgs').children.length + 1;
+  const d = document.createElement('div'); d.className = 'svgbox';
+  d.innerHTML = '<label>Bild ' + n + ' (SVG-Code)</label><textarea placeholder="&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 800 500&quot; width=&quot;800&quot; height=&quot;500&quot;&gt; ..."></textarea>';
+  $('#svgs').appendChild(d);
+}
+addBox();
+$('#add').onclick = addBox;
+
+function show(kind, text) { $('#msg').innerHTML = '<div class="msg ' + kind + '">' + text + '</div>'; }
+
+function svgSize(svgText) {
+  const doc = new DOMParser().parseFromString(svgText, 'image/svg+xml');
+  if (doc.querySelector('parsererror')) throw new Error('Das SVG ist nicht wohlgeformt.');
+  const el = doc.documentElement;
+  if (el.nodeName.toLowerCase() !== 'svg') throw new Error('Der Text beginnt nicht mit einem svg-Element.');
+  let w = parseFloat(el.getAttribute('width')), h = parseFloat(el.getAttribute('height'));
+  const vb = (el.getAttribute('viewBox') || '').trim().split(/[\s,]+/).map(Number);
+  if ((!w || !h) && vb.length === 4) { w = vb[2]; h = vb[3]; }
+  if (!w || !h) throw new Error('Das SVG braucht width und height (oder eine viewBox).');
+  el.setAttribute('width', w); el.setAttribute('height', h);
+  if (!el.getAttribute('xmlns')) el.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+  return { w: Math.round(w), h: Math.round(h), text: new XMLSerializer().serializeToString(el) };
+}
+
+function renderSvg(svgText) {
+  const s = svgSize(svgText);
+  return new Promise((res, rej) => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas'); c.width = s.w; c.height = s.h;
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, s.w, s.h); g.drawImage(img, 0, 0, s.w, s.h);
+      res({ canvas: c, w: s.w, h: s.h, b64: c.toDataURL('image/png').split(',')[1] });
+    };
+    img.onerror = () => rej(new Error('Das SVG konnte nicht gezeichnet werden.'));
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s.text);
+  });
+}
+
+function zonesOf(block) {
+  const z = [];
+  let m; const re1 = /<shape>\s*(rectangle|circle|polygon)\s*<\/shape>\s*<coords>\s*([^<]*?)\s*<\/coords>/g;
+  while ((m = re1.exec(block))) z.push({ kind: m[1], c: m[2] });
+  const re2 = /<xleft>\s*(\d+)\s*<\/xleft>\s*<ytop>\s*(\d+)\s*<\/ytop>/g;
+  while ((m = re2.exec(block))) z.push({ kind: 'point', c: m[1] + ',' + m[2] });
+  return z;
+}
+
+function drawZones(canvas, zones) {
+  const g = canvas.getContext('2d');
+  g.lineWidth = 2; g.strokeStyle = '#d63f00'; g.fillStyle = 'rgba(214,63,0,.15)'; g.font = 'bold 14px sans-serif';
+  zones.forEach((z, i) => {
+    let x = 0, y = 0;
+    try {
+      if (z.kind === 'rectangle') {
+        const [a, b] = z.c.split(';'); const [px, py] = a.split(',').map(Number); const [w, h] = b.split(',').map(Number);
+        g.fillRect(px, py, w, h); g.strokeRect(px, py, w, h); x = px; y = py;
+      } else if (z.kind === 'circle') {
+        const [a, b] = z.c.split(';'); const [px, py] = a.split(',').map(Number); const r = Number(b);
+        g.beginPath(); g.arc(px, py, r, 0, 7); g.fill(); g.stroke(); x = px - r; y = py - r;
+      } else if (z.kind === 'polygon') {
+        const pts = z.c.split(';').map(p => p.split(',').map(Number));
+        g.beginPath(); pts.forEach((p, k) => k ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fill(); g.stroke(); x = pts[0][0]; y = pts[0][1];
+      } else {
+        const [px, py] = z.c.split(',').map(Number);
+        g.fillRect(px, py, 90, 28); g.strokeRect(px, py, 90, 28); x = px; y = py;
+      }
+      g.fillStyle = '#d63f00'; g.fillText(String(i + 1), x + 3, y + 14); g.fillStyle = 'rgba(214,63,0,.15)';
+    } catch (e) { /* Zone nicht lesbar */ }
+  });
+}
+
+$('#go').onclick = async () => {
+  $('#prev').innerHTML = ''; $('#dl').disabled = true; result = null;
+  try {
+    let xml = $('#xml').value.trim();
+    if (!xml) throw new Error('Bitte zuerst die XML einfügen.');
+    const svgs = [...document.querySelectorAll('#svgs textarea')].map(t => t.value.trim()).filter(Boolean);
+    // Fragenblöcke mit Bild
+    const parts = xml.split(/(?=<question type=)/);
+    let k = 0; const prev = [];
+    for (let i = 0; i < parts.length; i++) {
+      const fm = /<file\s+name="([^"]+)"[^>]*>([\s\S]*?)<\/file>/.exec(parts[i]);
+      if (!fm) continue;
+      if (k >= svgs.length) throw new Error('Die XML enthält mehr Bildfragen (' + (k + 1) + ') als eingefügte SVG-Bilder (' + svgs.length + ').');
+      const r = await renderSvg(svgs[k]);
+      const block = parts[i].replace(fm[0], fm[0].replace(fm[2], r.b64));
+      const zones = zonesOf(block);
+      drawZones(r.canvas, zones);
+      prev.push({ name: fm[1], w: r.w, h: r.h, canvas: r.canvas, n: zones.length });
+      parts[i] = block; k++;
+    }
+    if (!k) throw new Error('In der XML steht kein Element &lt;file name=...&gt;. Eine Bildfrage braucht eines.');
+    if (k < svgs.length) throw new Error('Es gibt ' + svgs.length + ' SVG-Bilder, aber nur ' + k + ' Bildfragen in der XML.');
+    xml = parts.join('');
+    const chk = new DOMParser().parseFromString(xml, 'application/xml');
+    if (chk.querySelector('parsererror')) throw new Error('Die entstandene XML ist nicht wohlgeformt. Prüfe, ob die KI die Datei vollständig geliefert hat.');
+    result = xml;
+    prev.forEach(p => {
+      const f = document.createElement('figure'); f.appendChild(p.canvas);
+      const c = document.createElement('figcaption'); c.textContent = p.name + ' · ' + p.w + ' × ' + p.h + ' px · ' + p.n + ' Zonen';
+      f.appendChild(c); $('#prev').appendChild(f);
+    });
+    show('ok', '<b>' + k + ' Bild(er) eingebettet.</b> Prüfe in der Vorschau, ob jede nummerierte Zone auf der richtigen Stelle liegt. Bei einer falschen Zone kannst du sie später in Moodle verschieben (Frage bearbeiten → Dropzonen).');
+    $('#dl').disabled = false;
+  } catch (e) { show('err', e.message); }
+};
+
+$('#dl').onclick = () => {
+  if (!result) return;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([result], { type: 'application/xml;charset=utf-8' }));
+  a.download = 'fragen.xml'; a.click();
+};
+</script>
+</body>
+</html>
